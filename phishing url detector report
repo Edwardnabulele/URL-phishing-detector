@@ -1,0 +1,39 @@
+Project: Phishing URL Detector (Heuristic Prototype)
+Author: Edward Nabulele
+Date: 19 Aug 2025
+
+Objective
+
+Provide a fast, dependency-free indicator for likely phishing URLs to assist triage and alert enrichment. Prioritize simplicity and portability over completeness.
+
+Method
+
+Three heuristics evaluated per URL’s netloc:
+
+Brand substitution: Detects single-character homoglyph swaps within known brands (e.g., paypa1, amaz0n) provided the clean brand string is absent.
+
+Hyphenation with brand token: Flags domains like login-paypal.com, which commonly appear in credential phishing.
+
+Subdomain depth: Flags unusually deep chains (e.g., verify.security.amazon.example.com) typical of hosted/abused infrastructure.
+
+All parsing normalizes domains and tolerates inputs without a scheme.
+
+Test Results (examples)
+
+https://paypa1.com/login → PHISHING (substitution)
+
+https://login-paypal.com → PHISHING (hyphenation)
+
+https://amazon.verify.security.com → PHISHING (depth)
+
+https://real-paypal.com → Legitimate
+
+paypal.com → Legitimate (scheme-less input handled)
+
+Risks & Limitations
+
+False Positives: Legitimate deep subdomains; benign hyphenated brands (marketing domains).
+
+False Negatives: No brand reference, unicode homographs, path-only lures, URL shorteners, compromised legitimate domains.
+
+Coverage: Limited by BRANDS and SUBS. Multi-level TLDs can inflate depth.

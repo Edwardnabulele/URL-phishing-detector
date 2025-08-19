@@ -1,0 +1,76 @@
+Phishing URL Detector
+Overview
+
+This project provides a lightweight Python-based heuristic detector for identifying potentially phishing URLs.
+It is designed for SOC analysts, incident responders, and security engineers who need fast, dependency-free triage tooling.
+
+The detector applies simple but effective rules against suspicious domains and helps analysts prioritize alerts without relying solely on third-party threat feeds.
+
+Features
+
+ Detects character substitutions in brand names (e.g., paypa1, amaz0n).
+
+ Flags suspicious hyphenation in domains (e.g., login-paypal.com).
+
+ Identifies excessive subdomain depth often used in phishing (e.g., verify.security.amazon.example.com).
+
+ Handles scheme-less inputs (paypal.com works just as well as https://paypal.com).
+
+ Fully portable — no external libraries required.
+
+Installation
+
+Requires Python 3.8+.
+No third-party dependencies.
+
+Clone or copy the script into your environment:
+
+git clone https://github.com/Edwardnabulele
+cd phishing-url-detector
+
+Usage
+Run with built-in test set
+python3 phishing_url_detector.py
+
+Analyze specific URLs
+python3 phishing_url_detector.py https://paypa1.com login-paypal.com amaz0n.verify.security.com
+
+
+Example Output:
+
+https://paypa1.com → PHISHING
+https://login-paypal.com → PHISHING
+https://amazon.verify.security.com → PHISHING
+https://real-paypal.com → Legitimate
+
+Customization
+
+Brands: Edit the BRANDS set inside the script to reflect high-value targets (e.g., banks, SaaS providers, your organization’s domain).
+
+Substitutions: Update the SUBS dictionary to capture additional homoglyphs or leetspeak variations.
+
+Thresholds: Adjust _too_many_subdomains() logic if you want stricter/looser detection.
+
+Limitations
+
+This is a heuristic tool, not a complete anti-phishing solution.
+
+May yield false positives (e.g., legitimate marketing subdomains, partner sites).
+
+May yield false negatives for sophisticated lures (Unicode homoglyphs, compromised domains, URL shorteners, or phishing pages hosted on legitimate services).
+
+No integration with Threat Intelligence feeds, passive DNS, or reputation systems (extendable).
+
+Roadmap / Recommendations
+
+🔹 Add explainability mode (--explain) to show which rule triggered detection.
+
+🔹 Integrate IDN (punycode) detection for Unicode homograph attacks.
+
+🔹 Support allowlists for known safe domains (e.g., legitimate corporate campaigns).
+
+🔹 Expose as an API for use in SOC pipelines or SIEM/SOAR enrichment.
+
+Author & Contact
+
+Created by [Edward Nabulele], SOC Analyst.
